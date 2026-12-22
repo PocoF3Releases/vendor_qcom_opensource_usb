@@ -8,6 +8,7 @@ Qualcomm's USB services for Android, with fixes for the POCO F3 (alioth). They s
 
 - **USB comes back after a reset.** Android can ask for a reset of the USB connection. The service used to disconnect the phone and leave it that way unless something else reconnected it. Now it waits briefly and connects again (`UsbGadget::reset`).
 - **Android hears about a failed reset.** Errors are reported instead of leaving the request without an answer.
+- **The port starts with a known state.** The service reports whether USB data is off or power is limited. These values were not set at startup, so a port could show restrictions that nobody chose.
 - **Startup does not get in Android's way.** The USB settings folder is mounted by Android itself, so our script no longer mounts it again.
 - **No unsupported network mode.** The hardware version of USB networking (NCM) is set up only on phones that select it. Older USB drivers do not have it.
 
