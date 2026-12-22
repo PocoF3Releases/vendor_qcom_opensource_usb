@@ -63,7 +63,7 @@ if [ "$(getprop ro.build.type)" != "user" ]; then
           *)
 	      case "$(getprop ro.baseband)" in
 	      "apq")
-		if [ "$target" == "niobe" ] || [ "$target" == "seraph" ] || [ "$target" == "pikachu" || [ "$target" == "anorak61" ] || [ "$target" == "neo61" ]; then
+		if [ "$target" == "niobe" ] || [ "$target" == "seraph" ] || [ "$target" == "pikachu" ] || [ "$target" == "anorak61" ] || [ "$target" == "neo61" ]; then
 			setprop persist.vendor.usb.config diag,qdss,adb
 		else
 			setprop persist.vendor.usb.config diag,adb
