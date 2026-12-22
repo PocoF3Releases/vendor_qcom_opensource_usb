@@ -1093,9 +1093,10 @@ ScopedAStatus Usb::setCallback(const std::shared_ptr<IUsbCallback> &callback) {
    * Create a background thread if the old callback value is NULL
    * and being updated with a new value.
    */
+  // The thread reads this for every device that is bound, so set it first.
+  mIgnoreWakeup = checkUsbWakeupSupport();
   mPoll = std::thread(&Usb::uevent_work, this);
 
-  mIgnoreWakeup = checkUsbWakeupSupport();
   checkUsbInHostMode();
 
   /*
